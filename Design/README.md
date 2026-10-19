@@ -15,9 +15,9 @@ Zydraxyl-WEB คือ **เว็บไซต์ static สาธารณะ**
 | เจ้าของขอ | ทำที่ไหน | WEB ทำส่วนไหน | เอกสาร |
 |---|---|---|---|
 | หน้าดาวน์โหลด Hub และแอปอื่นใน Eco | **WEB** | ทั้งหมด | 03 §F1–F3 · 05 §2.1–2.4 |
-| แสดงข้อมูลของ Zydraxyl | **WEB** | ทั้งหมด | 03 §F7–F9 · 05 §2.7 |
-| ดึง GitHub Releases ทั้งล่าสุดและเก่า | **WEB** (ตอน build ใน CI) | ทั้งหมด | 04 §2 |
-| เป็น version control ของ Eco ให้ใช้เวอร์ชันเก่าได้ | **WEB + Hub** | คลังทุกเวอร์ชัน · ตารางเข้ากันได้ · ป้ายสถานะการดูแล · ปุ่มส่งต่อให้ Hub | 03 §F4–F6 · 06 §4 |
+| แสดงข้อมูลของ Zydraxyl | **WEB** | ทั้งหมด | 03 §F18–F22, F26 · 05 §2.1, §2.6 |
+| ดึง GitHub Releases ทั้งล่าสุดและเก่า | **WEB** (ตอน build ใน CI) | ทั้งหมด — ผลเป็นดัชนี release ตาม ECO-K8 | 04 §2 |
+| เป็น version control ของ Eco ให้ใช้เวอร์ชันเก่าได้ | **WEB + Hub** | คลังทุกเวอร์ชัน · ตารางเข้ากันได้ · ป้ายสถานะการดูแล · คำเตือนเมื่อเวอร์ชันเก่าไม่มีตัวป้องกันข้อมูล · ปุ่มส่งต่อให้ Hub | 03 §F5–F14 · 05 §2.3–2.4 · 06 §4 |
 | | | Hub: ติดตั้งหลายเวอร์ชันคู่กัน (ECO-K7) | Zydraxyl-HUB |
 | project locator (เห็นทุกโปรเจกต์ของทุกแอปในเครื่อง, เปิดเร็ว, ทำหลายแอปบนโปรเจกต์เดียว) | **Hub** (ECO §10) | หน้าอธิบาย + ภาพจำลอง + ลิงก์ดาวน์โหลด Hub · ทางเลือก File System Access บันทึกพร้อมข้อจำกัดใน 06 §3 | 06 §3 |
 | ให้แอปใน Eco เชื่อมกันทั้งตรงและอ้อม | **แอปทุกตัว + Hub** (ECO §9) | คู่มือ Export/Connect/Rules · หน้า format · หน้า `open#` | 06 §2, §5 |
@@ -31,8 +31,8 @@ Zydraxyl-WEB คือ **เว็บไซต์ static สาธารณะ**
 | 3 | [`03-features.md`](./03-features.md) | รายการ feature + ลำดับ MVP / v1 / later |
 | 4 | [`04-internals.md`](./04-internals.md) | ข้อมูล · pipeline · release mirror · hosting · i18n th/en |
 | 5 | [`05-ux-ui.md`](./05-ux-ui.md) | หน้าทุกหน้า · ASCII layout · flow · ธีม · การเข้าถึง |
-| 6 | [`06-eco-integration.md`](./06-eco-integration.md) | WEB ในสัญญา Eco · locator · deep link · **ข้อเสนอเพิ่มเข้า Eco contract** |
-| 7 | [`07-grill-me.md`](./07-grill-me.md) | **คำถามที่เจ้าของต้องตอบ (26 ข้อ)** — เริ่มที่ Q1 |
+| 6 | [`06-eco-integration.md`](./06-eco-integration.md) | WEB ในสัญญา Eco · locator · deep link · **ข้อเสนอเพิ่มเข้า Eco contract (`W-P<n>`)** |
+| 7 | [`07-grill-me.md`](./07-grill-me.md) | **คำถามที่เจ้าของต้องตอบ (20 ข้อ)** — เริ่มที่ Q1 |
 
 **อ่านเร็ว (10 นาที):** README นี้ → 06 §1 (ตารางหน้าที่) → 07 Round 1
 
@@ -40,9 +40,11 @@ Zydraxyl-WEB คือ **เว็บไซต์ static สาธารณะ**
 
 | คำ | ความหมาย |
 |---|---|
-| `<origin>` | โดเมนของ WEB — ยังไม่ได้ตัดสิน (Grill Q4) · URL ของไฟล์เครื่อง (`/eco.json`) ฝังอยู่ใน Hub จึงต้องคงที่ตลอดไป |
+| `<origin>` | โดเมนของ WEB — ยังไม่ได้ตัดสิน (Grill Q4) · URL ของไฟล์เครื่อง (`/eco/eco.json`) ฝังอยู่ใน Hub จึงต้องคงที่ตลอดไป |
 | แคตตาล็อก | `eco.json` (format `eco.catalog`, ECO-K3) — ต้นฉบับอยู่ใน repo สัญญา WEB แค่เผยแพร่ |
-| ดัชนี release | `/releases/<appId>.json` — WEB สร้างใน CI จาก GitHub Releases (ข้อเสนอ P1 ใน 06 §6) |
+| ดัชนี release | `/eco/releases/<appId>.json` + `.minisig` (format `eco.releases`, **ECO-K8**) — WEB สร้างและเซ็นใน CI จาก GitHub Releases |
+| `eco-release.json` | ไฟล์ที่แต่ละแอปแนบใน release บอก `native` + `ecoProtocol` (ECO-K8) — WEB เสนอรหัส `eco.release-meta` (W-P2) |
+| `W-P<n>` | ข้อเสนอเข้าสัญญาของ WEB (06 §6) · `P1`–`P13` ใน 05 = หน้าเว็บ · "P7 ของ Hub" = ข้อเสนอใน `Zydraxyl-HUB/Design/06-eco-integration.md` |
 | release mirror | การคัดลอก release จาก repo ซอร์ส private ไป repo public ตามแบบ DraconDex `UPDATE.md` §2.17 |
 | repo สัญญา | repo ที่ถือ `ECO-CONTRACT` (ECO-G1 — ข้อเสนอ `Zydraxyl-ECO`) |
 

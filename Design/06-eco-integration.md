@@ -10,18 +10,20 @@
 | กฎ | WEB ต้องทำ | ทำที่ |
 |---|---|---|
 | ECO-I1 | ใช้ `id: "web"`, `code: "web"` · ไม่สร้าง format ของตัวเองนอกจากที่เสนอใน §6 (ถ้ารับจะเป็น `eco.*` ไม่ใช่ `web.*` เพราะ Hub ก็อ่าน) | — |
-| ECO-K1 | เผยแพร่ `eco.json` + `.minisig` ที่ URL คงที่ | 04 §4 |
-| ECO-K2 | ไม่เซ็นเอง — คัดลอกไบต์ต่อไบต์ + ตรวจลายเซ็นก่อน deploy (กันเผยแพร่ไฟล์ที่ Hub จะปฏิเสธ) | 04 §4 |
+| ECO-I3 | `eco.releases` อยู่ในทะเบียนแล้ว · `eco-release.json` ยังไม่มีรหัส → เสนอ `eco.release-meta` (W-P2) | 04 §2.8 |
+| ECO-K1 | เผยแพร่ `eco.json` + `.minisig` ที่ URL คงที่ `/eco/eco.json` (ตรงค่าเริ่มของ Hub · ขอให้สัญญาเขียน path ลงไป — W-P11) | 04 §4 |
+| ECO-K2 | ไม่เซ็น `eco.json` เอง — คัดลอกไบต์ต่อไบต์ + ตรวจลายเซ็นก่อน deploy (กันเผยแพร่ไฟล์ที่ Hub จะปฏิเสธ) · ตัวตรวจ minisign ตาม Hub `04-internals.md` §3.3 | 04 §4 |
 | ECO-K3 | อ่าน `apps[].builds[]` เพื่อหา release · `formats[]` เพื่อทำหน้า format · `revoked` เพื่อซ่อนปุ่ม | 04 §2 |
-| ECO-K4 | กรอง `tagPattern` · ตัด draft · จัดอันดับด้วยเวอร์ชัน · `per_page=100` · pin prefix ของ `releaseRepo` | 04 §2.2–2.3 |
+| ECO-K4 | กรอง `tagPattern` · ตัด draft เสมอ · เก็บ prerelease เป็น `channel:"beta"` ตาม ECO-K8 และตัดเฉพาะตอนเลือก "ล่าสุด" (คิดจาก stable เท่านั้น) · ตัวเทียบ SemVer ที่รู้จัก `-beta.N` · `per_page=100` · pin prefix ของ `releaseRepo` | 04 §2.2–2.3 |
 | ECO-K5 | แสดงช่วงเวอร์ชันตามไวยากรณ์ของสัญญา (`>=1.0.0 <2.0.0` → "1.x") | 05 §2.7 |
-| ECO-K6 / ECO-R31 | WEB ไม่มีแถวใน compat matrix · **แสดง** matrix ที่ repo สัญญาสร้าง ไม่คำนวณผล "ทดสอบแล้ว" เอง | 04 §3 |
-| ECO-K7 | อธิบายว่าเวอร์ชันเก่าเปิดข้อมูลใหม่แบบอ่านอย่างเดียว · ปุ่ม "ติดตั้งใน Hub" ส่งต่อให้ Hub ติดตั้งคู่กัน | 05 §3.2 |
+| §17 (WEB = —) · ECO-R30 / ECO-R31 | WEB ไม่อ่าน/เขียน `.zeco` จึงไม่มี fixture และไม่มีแถวใน compat matrix (ECO-K6 พูดถึง Hub เท่านั้น) · **แสดง** matrix ที่ repo สัญญาสร้าง ไม่คำนวณผล "ทดสอบแล้ว" เอง | 04 §3 |
+| ECO-K7 | อธิบายว่าเวอร์ชันเก่าเปิดข้อมูลใหม่แบบอ่านอย่างเดียว **เฉพาะ release ที่ประกาศ `native`** · release ที่ไม่มี `eco-release.json` (DraconDex ≤ 5) ขึ้นคำเตือน "สำรองโปรเจกต์ก่อน" · ปุ่ม "ติดตั้งใน Hub" (เฉพาะ release ที่มี portable) ส่งต่อให้ Hub ติดตั้งคู่กันและตรวจก่อนเปิด | 05 §2.4, §3.2 |
+| **ECO-K8** | **งานหลักของ WEB:** สร้าง `releases/<appId>.json` (`eco.releases`) ใน CI ตามโครงของสัญญา · เซ็นด้วยกุญแจ release (`releaseKeys`) · เผยแพร่ที่ `/eco/releases/<appId>.json` + `.minisig` · ฟิลด์เพิ่มของ WEB เป็น optional (W-P10) | 04 §2.7, §4 |
 | ECO-R32 / ECO-R33 | vendor สัญญาผ่าน `eco.lock.json` + `tools/eco-contract.mjs --check` ใน CI · pin ด้วย tag `eco-vX.Y.Z` | 02 §5, §7 |
 | ECO-G2 | อยู่ท้าย Eco chain · รับ `eco-contract` · ไม่มี edge ออก | 02 §7 |
 | ECO-G5 | token หาย → fail เสียงดังพร้อมวิธีแก้ | 04 §2.5 |
-| ECO-T1–T5 | ใช้ `tokens.css` ที่ generate · ฟอนต์ Noto (ECO-T4) · ไม่มี accent ของตัวเอง | 05 §4 |
-| ECO-C2 (ข้อสุดท้าย) | หน้า `https://<origin>/open#…` อธิบายว่าต้องมี Hub | §5 |
+| ECO-T1–T5 | ใช้ `tokens.css` ที่ generate (4 ธีม builtin) · ฟอนต์ Noto Sans + Noto Sans Thai 400/700 (ECO-T4) · ไม่มี accent ของตัวเอง · glyph ลูกโลกในกรอบ ต้องลงทะเบียน ECO-T2 (W-P12) | 05 §4 |
+| ECO-C2 (ข้อสุดท้าย) | หน้า `https://<origin>/open/#…` (รูปเดียว มีขีดท้าย — สัญญาเขียน `/open#…` · ขอให้สัญญาอ้างรูปนี้ W-P11) อธิบายว่าต้องมี Hub | §5 |
 | ECO-S7 | ไม่มี listener — เว็บไม่คุยกับ Hub ผ่าน `127.0.0.1` | §3.3 |
 
 ## 2. "เชื่อมแอปทั้งตรงและอ้อม" — WEB มีส่วนแค่ไหน
@@ -29,9 +31,9 @@
 | กลไก (ECO-C1) | ตรง/อ้อม | ใครทำ | WEB ทำ |
 |---|---|---|---|
 | ส่งออก/นำเข้า `.zeco` | อ้อม | ทุกแอป | หน้าคู่มือ + หน้า format + ตารางเข้ากันได้ |
-| ไฟล์ locator (§10) | อ้อม | แอปเขียน · Hub/Z.I.Z อ่าน | หน้าอธิบาย (P2) |
+| ไฟล์ locator (§10) | อ้อม | แอปเขียน · Hub/Z.I.Z อ่าน | หน้าอธิบาย (หน้า P2 ใน 05) |
 | MCP stdio | ตรง | แอป + Z.I.Z | หน้าคู่มือ Z.I.Z · `eco.json` บอก Z.I.Z ว่ามี MCP server อะไร (ECO-K1) |
-| deep link `zydraxyl://` | ตรง (เปิด/ชี้) | Hub ลงทะเบียน · แอปรับ argv | หน้า `open#` + ปุ่ม "เปิดด้วย Hub" + (ข้อเสนอ P3) ปุ่มติดตั้งใน Hub |
+| deep link `zydraxyl://` | ตรง (เปิด/ชี้) | Hub ลงทะเบียน · แอปรับ argv | หน้า `open#` + ปุ่ม "เปิดด้วย Hub" + ปุ่มติดตั้งใน Hub (ถ้ารับข้อเสนอ P7 ของ Hub) |
 | โฟลเดอร์โปรเจกต์ Eco (§10.3) | อ้อม | Hub + แอป | คู่มือ "ทำโปรเจกต์เดียวในหลายแอป" |
 
 **สรุป:** WEB ไม่เป็นท่อส่งข้อมูลระหว่างแอป (ไม่มี relay บนคลาวด์ — ขัดกับหลัก "ข้อมูลอยู่ในเครื่อง") · WEB เป็น **ป้ายบอกทาง** ของการเชื่อมทุกแบบ
@@ -72,38 +74,41 @@ WEB ส่วนของตัวเอง: หน้า P2 อธิบาย 
 | ข้อดี | ข้อเสีย |
 |---|---|
 | เว็บแสดงรายการโปรเจกต์จริงจาก Hub ได้ | ขัด ECO-S7 (ไม่มี listener ใน v1) |
-| | Chrome 142+ ขอสิทธิ์ Local Network Access ทุกครั้งที่เว็บ public เรียก loopback [S] |
-| | ต้องตรวจ `Origin`/`Host` กัน DNS rebinding · ปลั๊กอิน DraconDex ที่ได้สิทธิ์ loopback ยิงถึงได้ (T5 §1) |
+| | Chrome 142+ ขอสิทธิ์ Local Network Access เมื่อเว็บ public เรียก loopback (ครั้งแรกต่อเว็บ แล้วแต่เบราว์เซอร์/เวอร์ชัน) `[S]` (verify) — เบราว์เซอร์อื่นทำต่างกัน |
+| | เปิดช่อง DNS rebinding — บทเรียน CVE-2025-49596 ใน ECO-C5 · ต้องตรวจ `Origin`/`Host` · ปลั๊กอิน DraconDex ที่ได้สิทธิ์ loopback ยิงถึงได้ (T5 §1) |
 | | ได้ UI ที่ Hub มีอยู่แล้ว — ซ้ำซ้อน |
 
-❓ **รอเจ้าของตัดสิน → [Grill Q1](./07-grill-me.md#q1)** (แนะนำ ก)
+เหตุผลหลักที่ไม่เลือก ค คือ ECO-S7 และความเสี่ยง DNS rebinding ซึ่งอยู่ในสัญญา — การถามสิทธิ์ของ Chrome เป็นแค่ต้นทุนรอง
+
+❓ **รอเจ้าของตัดสิน → [Grill Q1](./07-grill-me.md#q1)** (แนะนำ ก · คำตอบเดียวกับ [Eco Q4](../../Zydraxyl-HUB/Design/eco/GRILL-ME.md#q4))
 
 ## 4. "version control ของ Eco" — WEB + Hub + สัญญา ทำงานร่วมกัน
 
 ```
 repo สัญญา ── eco.json (แอป · build · format · revoked) ───────────────┐
-แอปแต่ละตัว ── release + eco-release.json (P2) ────────────┐          │
+แอปแต่ละตัว ── release + eco-release.json (W-P2) ──────────┐          │
                                                          ▼          ▼
-                                     WEB (CI) ── /releases/<appId>.json (P1) · หน้า "ทุกเวอร์ชัน"
+                                     WEB (CI) ── /eco/releases/<appId>.json + .minisig (ECO-K8) · หน้า "ทุกเวอร์ชัน"
                                                  ป้ายสถานะการดูแล · ตารางเข้ากันได้
-                                                         │  ปุ่ม "ติดตั้งใน Hub" (P3)
+                                                         │  ปุ่ม "ติดตั้งใน Hub" (Hub P7 · เฉพาะ release ที่มี portable)
                                                          ▼
-                                     Hub ── ติดตั้งหลายเวอร์ชันคู่กัน apps\<appId>\<version>\ (ECO-K7)
-                                     แอป ── ปฏิเสธการเขียนโปรเจกต์ที่ใหม่กว่าตัวเอง (ECO-K7)
+                                     Hub ── ติดตั้งหลายเวอร์ชันคู่กัน apps\<appId>\<version>\ + ตรวจ native.reads ก่อนเปิด (ECO-K7)
+                                     แอป ── ปฏิเสธการเขียนโปรเจกต์ที่ใหม่กว่าตัวเอง (ECO-K7 — DraconDex ≤ 5 ทำไม่ได้)
 ```
 
 | คำถามของผู้ใช้ | ตอบที่ |
 |---|---|
-| "มีเวอร์ชันอะไรบ้าง ต่างกันยังไง" | WEB P4/P6 |
-| "เวอร์ชันนี้ยังได้รับการแก้ไหม" | WEB ป้ายสถานะ (F11, ข้อเสนอ P5) |
-| "ถ้าใช้เวอร์ชันเก่า ไฟล์ของฉันจะเปิดได้ไหม" | WEB คอลัมน์ "เปิดข้อมูลได้กับ" (F12) + P8 |
+| "มีเวอร์ชันอะไรบ้าง ต่างกันยังไง" | WEB หน้า P4/P6 |
+| "เวอร์ชันนี้ยังได้รับการแก้ไหม" | WEB ป้ายสถานะ (F11, ข้อเสนอ W-P5) |
+| "ถ้าใช้เวอร์ชันเก่า โปรเจกต์ของฉันจะเปิดได้ไหม" | WEB คอลัมน์ "ข้อมูลโปรเจกต์ (native)" + คำเตือนเมื่อไม่มีตัวป้องกัน (F5, F7) · Hub ตรวจจริงก่อนเปิด |
+| "ไฟล์ `.zeco` จากแอปอื่นจะเปิดในเวอร์ชันนี้ได้ไหม" | WEB ป้าย ✓/⚠/✕ (F12) + หน้า P8 |
 | "ขอใช้เวอร์ชันเก่าโดยไม่ลบเวอร์ชันใหม่" | Hub (ECO-K7) — WEB ส่งต่อ |
 | "ถอยทั้งชุดไปชุดที่เคยใช้ได้" | ยังไม่มี — Eco release sets (F15) ❓ Grill Q21 |
 | "ประวัติไฟล์โปรเจกต์ของฉัน" | **ไม่ใช่งานของ WEB** — เป็นของแต่ละแอป (DraconDex มีประวัติเวอร์ชันอยู่แล้ว) ❓ Grill Q2 |
 
 ## 5. หน้า `open#`
 
-- URL: `https://<origin>/open/#zydraxyl://<appId>/<projectUid>[/<eid>]` — ข้อมูลอยู่หลัง `#` จึง **ไม่ถูกส่งถึงเซิร์ฟเวอร์** (ไม่มีใน log ของ host)
+- URL: `https://<origin>/open/#zydraxyl://<appId>/<projectUid>[/<eid>]` — **รูปเดียวที่ใช้ทุกที่** (มีขีดท้าย · `/open` ไม่มีขีด redirect มาที่นี่ 04 §9) · ข้อมูลอยู่หลัง `#` จึง **ไม่ถูกส่งถึงเซิร์ฟเวอร์** (ไม่มีใน log ของ host)
 - ตรวจด้วย whitelist เดียวกับ Hub (ECO-C2, ECO-I5): ตัวพิมพ์เล็ก · `appId` อยู่ใน `eco.json` · UUID ถูกรูป · ไม่มี query · ไม่มีอย่างอื่นตามหลัง
   ```
   ^zydraxyl://([a-z][a-z0-9]{1,15})/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?$
@@ -111,23 +116,27 @@ repo สัญญา ── eco.json (แอป · build · format · revoked) �
   (ความยาว `appId` ใช้ตามที่สัญญากำหนดเมื่อมี fixture — ค่านี้เป็นร่าง)
 - ผ่าน → แสดงชื่อแอปจาก `eco.json` + ปุ่ม `<a href="zydraxyl://…">` · ไม่ผ่าน → "ไม่ใช่ลิงก์ Eco ที่ถูกต้อง" ไม่มีปุ่ม
 - หน้านี้ **ไม่** ดึงอะไร ไม่บันทึกอะไร (CSP `connect-src 'self'` และไม่มีการเรียก)
-- ข้อเสนอ P4: ให้ rendition เขียนลิงก์ Eco แบบห่อ `https://<origin>/open/#…` เพื่อให้คลิกได้ทุกเครื่อง
+- ข้อเสนอ W-P4: ให้ rendition เขียนลิงก์ Eco แบบห่อ `https://<origin>/open/#…` เพื่อให้คลิกได้ทุกเครื่อง — เปิดใช้ได้หลังหน้า P10 (F32, MVP) ขึ้นแล้วและโดเมนถาวร (Q4) ตัดสินแล้วเท่านั้น
 
 ## 6. ข้อเสนอเพิ่มเข้า Eco contract
 
-> WEB ไม่แก้สัญญาเอง — รายการนี้ส่งให้เจ้าของสัญญา (Hub writer / repo สัญญา) พิจารณา
+> WEB ไม่แก้สัญญาเอง — รายการนี้ส่งให้เจ้าของสัญญา (Hub writer / repo สัญญา) พิจารณา · ใช้รหัส `W-P<n>` เพื่อไม่ให้ชนกับ P ของ Hub และเลขหน้า P1–P13 ใน 05
+> เลขเดิมคงไว้ — ข้อที่สัญญารับไปแล้วในรูปอื่นติดป้าย "ยกเลิก"
 
 | # | ข้อเสนอ | ทำไม | กระทบ |
 |---|---|---|---|
-| **P1** | format **`eco.releases` 1.0** — ดัชนี release ต่อแอป ที่ WEB สร้างใน CI แล้วเผยแพร่ที่ `/releases/<appId>.json` (โครงใน 04 §2.7) · Hub ใช้เป็นแหล่งหลัก GitHub API เป็นทางสำรอง | ECO-K4 ทำให้ Hub ต้องยิง GitHub API ตอนเปิด (60 req/ชม./IP ใช้ร่วมกับ updater ของทุกแอป — T3-A §1.1) · `eco.json` ไม่มีรายการ release | ECO-I3 (เพิ่มแถว) · ECO-K4 · Hub |
-| **P2** | format **`eco.release` 1.0** — asset `eco-release.json` ในทุก release Windows ของทุกแอป (โครงใน 04 §2.8) | คลังเวอร์ชันเก่าและการเตือนของ Hub ต้องรู้ format ที่ **แต่ละ release** อ่าน/เขียน — `eco.json` รู้แค่ปัจจุบัน | ECO-I3 · release workflow ทุกแอป · §17 checklist |
-| **P3** | deep link รูปที่สาม `zydraxyl://hub/install/<appId>/<X.Y.Z>` — Hub **เปิดหน้าต่างยืนยันที่เติมค่าไว้ ไม่ติดตั้งเอง** ("เติมให้ ไม่สั่งรัน" แบบ Claude Code deep links) · ไม่มี query · `appId` ต้องอยู่ใน `eco.json` · เวอร์ชันต้องอยู่ในดัชนี release | ปุ่ม "ติดตั้งเวอร์ชันนี้ใน Hub" (F13) — ECO-C2 วันนี้รับแค่เปิด/ชี้ | ECO-I5 · ECO-C2 · ECO-S9 |
-| **P4** | rendition **อาจ** เขียนลิงก์ Eco เป็น `https://<origin>/open/#<ref>` (ค่าที่เก็บในข้อมูลยังเป็น `zydraxyl://` ตาม ECO-I5) | `zydraxyl://` ในเครื่องที่ไม่มี Hub คลิกแล้วไม่เกิดอะไร — ผู้ใช้ไม่รู้ว่าต้องทำอะไร | ECO-R9 · ECO-C2 |
-| **P5** | `eco.json` `apps[]` เพิ่ม `status` (`design` / `beta` / `stable`) และ `support[]` = `{major, status: current|maintained|eol, until?}` | WEB (ป้ายสถานะ F11, F19) และ Hub (เตือนเวอร์ชันเก่า) อ่านจากที่เดียวกัน · ไม่ต้องมีไฟล์นโยบายแยกใน WEB | ECO-K3 |
-| **P6** | repo สัญญาสร้าง `compat-matrix.json` คู่กับ `compat-matrix.md` | WEB ต้องอ่านแบบเครื่อง ไม่ใช่ parse Markdown | ECO-R31 |
-| **P7** | `$id` ของ JSON Schema ที่ publish = `https://<origin>/schemas/<format>/<MAJOR.MINOR>.schema.json` และ WEB เผยแพร่ไฟล์ที่ URL นั้น | `$id` ควรเปิดได้จริง · นักพัฒนาภายนอกใช้ validate ได้ | ECO-R29 |
-| **P8** | ถ้า `indexKeys[]` (public key สำหรับลายเซ็นดัชนี release ที่ CI เซ็น) ถูกเลือกใน Grill Q13 → เพิ่มใน `eco.json` (ซึ่งเซ็นแบบ offline) | แยกกุญแจที่ใช้บ่อย (CI) ออกจากกุญแจหลัก · กุญแจ CI รั่ว = ชี้ได้แค่ไฟล์ใน prefix ของ `releaseRepo` (Hub บังคับ ECO-K4) | ECO-K2 |
-| **P9** | ถ้า WEB เป็น mirror กลาง (Grill Q5 = ค): tag = `<appId>-v<X.Y.Z>` และ `releaseRepo` = `ZYDRAXYL/Zydraxyl-WEB` · script mirror อยู่ใน repo สัญญา (vendor เข้าแอป) | ไม่ให้แต่ละแอปเขียน script mirror ของตัวเอง | ECO-K3 · ECO-K4 |
+| ~~W-P1~~ | **ยกเลิก — สัญญารับแล้วเป็น ECO-K8** (`eco.releases` อยู่ใน ECO-I3) · WEB สร้างตามโครงของ ECO-K8 ทุกฟิลด์ (04 §2.7) · ส่วนที่ยังขอคือฟิลด์เพิ่มใน W-P10 | — | — |
+| **W-P2** | ลงทะเบียน `eco-release.json` เป็น format **`eco.release-meta` 1.0** ใน ECO-I3 (โครงใน 04 §2.8) · บังคับ: `native` `ecoProtocol` · optional: `entry` (ยืนยัน) `formats` `summary` `minWindows` | ECO-K8 อ้างไฟล์นี้แล้วแต่ไม่มีรหัส format (ECO-R1) · ตั้งชื่อต่างจาก `eco.releases` ชัด ๆ · การบังคับใช้ = Eco Q16 | ECO-I3 · ECO-K8 · release workflow ทุกแอป |
+| ~~W-P3~~ | **ยกเลิก — ใช้ข้อเสนอ P7 ของ Hub** `zydraxyl://hub/install/<appId>[/<semver>]` (Hub `06-eco-integration.md` §7) · ลิงก์ที่ WEB สร้างใส่เวอร์ชันเสมอ ซึ่งเป็นกรณีย่อยที่ถูกต้องของรูปนั้น | — | Hub Q18 |
+| **W-P4** | rendition **อาจ** เขียนลิงก์ Eco เป็น `https://<origin>/open/#<ref>` (ค่าที่เก็บในข้อมูลยังเป็น `zydraxyl://` ตาม ECO-I5) | `zydraxyl://` ในเครื่องที่ไม่มี Hub คลิกแล้วไม่เกิดอะไร — ผู้ใช้ไม่รู้ว่าต้องทำอะไร | ECO-R9 · ECO-C2 |
+| **W-P5** | `eco.json` `apps[]` เพิ่ม `status` (`design` / `android-only` / `beta` / `stable`) และ `support[]` = `{major, status: current\|maintained\|eol, sunsetAfter?}` (ใช้ชื่อ `sunsetAfter` แบบ ECO-R25 · `support[]` เป็นของ **major ของแอป** ส่วน ECO-R25 เป็นของ **major ของ format**) | WEB (ป้ายสถานะ F11, F19) และ Hub (เตือนเวอร์ชันเก่า) อ่านจากที่เดียวกัน · ไม่ต้องมีไฟล์นโยบายแยกใน WEB | ECO-K3 |
+| **W-P6** | repo สัญญาสร้าง `compat-matrix.json` คู่กับ `compat-matrix.md` | WEB ต้องอ่านแบบเครื่อง ไม่ใช่ parse Markdown | ECO-R31 |
+| **W-P7** | `$id` ของ JSON Schema ที่ publish = `https://<origin>/schemas/<format>/<MAJOR.MINOR>.schema.json` และ WEB เผยแพร่ไฟล์ที่ URL นั้น | `$id` ควรเปิดได้จริง · นักพัฒนาภายนอกใช้ validate ได้ | ECO-R29 |
+| ~~W-P8~~ | **ยกเลิก — สัญญามี `releaseKeys[]` (scope `releases`) ใน ECO-K3/ECO-K8 แล้ว** · รูปแบบสองกุญแจ = Eco Q17 | — | — |
+| **W-P9** | ถ้า WEB เป็น mirror กลาง (Grill Q5 = ค หรือ ง): tag = `<appId>-v<X.Y.Z>` และ `releaseRepo` = `ZYDRAXYL/Zydraxyl-WEB` · script mirror อยู่ใน repo สัญญา (vendor เข้าแอป) | ไม่ให้แต่ละแอปเขียน script mirror ของตัวเอง | ECO-K3 · ECO-K4 |
+| **W-P10** | ECO-K8 บันทึก (1) ฟิลด์ optional ที่ WEB ใส่: `sha256Source` `notesUrl` `summary` `formats` `otherAssets` `revoked` · (2) ชุดค่าของ `assets[].kind` (WEB ใช้ชื่อ key ของ `builds[].assets`: `installer`/`portable` — Hub §3.4 เขียน `zip`) · (3) ดัชนีเก็บ beta แต่ผู้อ่าน**ห้าม**เลือก beta เป็น "ล่าสุด" · (4) release ที่ประกาศ `native` = ประกาศว่าทำตาม ECO-K7 · ไม่มี = ไม่มีตัวป้องกัน | ให้ Hub/WEB อ่านไฟล์เดียวกันแบบเดียวกัน · คำเตือนข้อมูลบนเว็บ (05 §2.4) ต้องมีหลักในสัญญา | ECO-K4 · ECO-K7 · ECO-K8 |
+| **W-P11** | ECO-K1 เขียน path คงที่: `https://<web>/eco/eco.json` (+ `.minisig`) และ `releases` ของ ECO-K3 สัมพัทธ์กับไฟล์นั้น · ECO-C2 อ้างหน้า `https://<web>/open/#…` (มีขีดท้าย) | URL ทั้งสามฝังใน Hub และในไฟล์ของผู้ใช้ตลอดไป — ต้องเป็นสตริงเดียวในทุกเอกสาร | ECO-K1 · ECO-K3 · ECO-C2 |
+| **W-P12** | ทะเบียน hue + glyph ของ ECO-T2 เพิ่มแถว WEB: glyph ลูกโลกในกรอบ · ไม่มี accent ของตัวเอง | ECO-T2 ให้ทุกแอปจอง glyph ที่ไม่ซ้ำ · ◆ เป็นของแถบชื่อ Hub | ECO-T2 |
 
 ## 7. การทดสอบความเข้ากันได้ของ WEB
 
@@ -136,8 +145,8 @@ WEB ไม่อ่าน/เขียน `.zeco` จึงไม่มี fixtu
 | ตรวจ | อ้าง |
 |---|---|
 | `tools/eco-contract.mjs --check` (สำเนาไม่ถูกแก้) · `--upstream` แจ้งเตือนเมื่อสัญญาขยับ | ECO-R32 |
-| `dist/eco.json` = ไบต์เดียวกับ vendor + ลายเซ็นผ่าน | ECO-K1, ECO-K2 |
-| `/releases/*.json` ผ่าน schema ของ `eco.releases` (ถ้ารับ P1) | ECO-R29 |
+| `dist/eco/eco.json` = ไบต์เดียวกับ vendor + ลายเซ็นผ่าน · path ที่เผยแพร่ = `builds[].releases` ของแคตตาล็อก | ECO-K1, ECO-K2, ECO-K3 |
+| `/eco/releases/*.json` ผ่าน schema ของ `eco.releases` · `.minisig` ผ่านกับ `releaseKeys` ของ `eco.json` ที่ vendor มา | ECO-R29 · ECO-K8 |
 | regex ของหน้า `open#` ผ่านชุดตัวอย่าง ถูก/ผิด ชุดเดียวกับ Hub (เสนอให้อยู่ใน `fixtures/eco.uri/` ของ repo สัญญา) | ECO-C2 |
 | เทสต์เลือก release (04 §10) | ECO-K4 |
 
